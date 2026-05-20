@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#0f172a;
+        font-family:Arial, sans-serif;
+        overflow:hidden;
+    }
+
+    .card{
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        text-align:center;
+        width:320px;
+        box-shadow:0 0 30px rgba(255,255,255,0.2);
+        animation:fadeIn 1.5s ease;
+    }
+
+    h1{
+        color:#e11d48;
+        margin-bottom:10px;
+    }
+
+    p{
+        color:#334155;
+        line-height:1.6;
+    }
+
+    button{
+        margin-top:20px;
+        padding:12px 20px;
+        border:none;
+        border-radius:10px;
+        background:#e11d48;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#be123c;
+        transform:scale(1.05);
+    }
+
+    .hidden{
+        display:none;
+        margin-top:20px;
+        animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:translateY(20px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+
+    .heart{
+        position:absolute;
+        color:#fb7185;
+        animation:float 6s linear infinite;
+    }
+
+    @keyframes float{
+        from{
+            transform:translateY(100vh) scale(0);
+            opacity:1;
+        }
+        to{
+            transform:translateY(-10vh) scale(1.5);
+            opacity:0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hi Love ❤️</h1>
+    <p>
+        I made this little code because normal apologies didn’t feel enough.
+    </p>
+
+    <button onclick="showMessage()">Open My Heart</button>
+
+    <div id="message" class="hidden">
+        <p>
+            I know I hurt you, and I’m truly sorry.  
+            If I could debug my mistakes like code, I would fix everything instantly.  
+            But all I can do now is be honest, learn from it, and love you better.  
+        </p>
+
+        <p>
+            You mean more to me than my pride.  
+            Please don’t forget how important you are to me. ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("message").style.display = "block";
+
+    for(let i = 0; i < 25; i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+}
+</script>
+
+</body>
+</html>
